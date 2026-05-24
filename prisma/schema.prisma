@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Resume {
+  id              String           @id @default(uuid())
+  title           String
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  content         String           // Stringified JSON representing resume data
+  jobApplications JobApplication[]
+}
+
+model JobApplication {
+  id            String    @id @default(uuid())
+  company       String
+  title         String
+  url           String?
+  salary        String?
+  status        String    @default("WISHLIST") // WISHLIST, APPLIED, INTERVIEWING, OFFERED, REJECTED
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  resumeId      String?
+  resume        Resume?   @relation(fields: [resumeId], references: [id], onDelete: SetNull)
+  coverLetter   String?
+  notes         String?
+  interviewDate DateTime?
+}
