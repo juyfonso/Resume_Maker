@@ -90,13 +90,22 @@ export async function improveBulletPoint(bulletText: string, context?: string): 
     You are an expert resume writer. Improve the following resume bullet point using the STAR (Situation, Task, Action, Result) methodology.
     Make it punchy, start it with a strong action verb, and suggest realistic metrics/quantifiable placeholders if not provided.
     
+    CRITICAL ACTION VERB GUIDELINES:
+    - Avoid repetitive and generic action verbs like "Developed", "Created", "Led", "Assisted", "Responsible for", or "Managed" unless there is absolutely no better alternative.
+    - Instead, choose a highly specific, varied, and context-appropriate action verb based on the description:
+      * For coding/building: "Architected", "Engineered", "Designed", "Orchestrated", "Formulated", "Pioneered", "Spearheaded", "Programmed", "Configured".
+      * For optimization/performance: "Optimized", "Streamlined", "Accelerated", "Revamped", "Restructured", "Enhanced", "Overhauled", "Maximised", "Minimized".
+      * For operations/collaboration: "Coordinated", "Mentored", "Facilitated", "Partnered", "Synergized", "Cultivated", "Fostered".
+      * For analysis/research: "Audited", "Evaluated", "Forecasted", "Investigated", "Extracted", "Analyzed", "Synthesized", "Quantified".
+    - Align the chosen action verb precisely with the domain and depth of the task described in the original bullet.
+
     Original Bullet Point:
     "${bulletText}"
     
     ${context ? `Target Job Context/Keywords:\n"${context}"` : ""}
     
     Formulate:
-    1. Improved Text: The revised bullet point containing a strong action verb, clear context, and a result.
+    1. Improved Text: The revised bullet point containing a strong, precise action verb, clear context, and a result.
     2. Explanation: Explain why the changes were made.
     3. Action Verbs Used: List the specific power verbs used.
     4. Metrics Suggested: List suggestions of what metrics the user could insert (e.g. "% response time", "$ budget", "# of clients").

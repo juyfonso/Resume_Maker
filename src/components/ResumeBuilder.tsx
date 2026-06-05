@@ -26,6 +26,74 @@ import {
 import { ResumeContent, WorkExperience, Education, Project, Certification } from "../types/resume";
 import { AtsReport } from "../lib/gemini";
 
+interface CommaSeparatedInputProps {
+  value: string[];
+  onChange: (newValue: string[]) => void;
+  placeholder?: string;
+  className?: string;
+  rows?: number;
+}
+
+const CommaSeparatedInput: React.FC<CommaSeparatedInputProps> = ({
+  value,
+  onChange,
+  placeholder,
+  className,
+  rows
+}) => {
+  const [localText, setLocalText] = useState(() => (value || []).join(", "));
+
+  useEffect(() => {
+    const currentParsed = localText
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    
+    const valueSafe = value || [];
+    const match = 
+      currentParsed.length === valueSafe.length &&
+      currentParsed.every((val, index) => val === valueSafe[index]);
+
+    if (!match) {
+      setLocalText(valueSafe.join(", "));
+    }
+  }, [value, localText]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const val = e.target.value;
+    setLocalText(val);
+    
+    const parsed = val
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    
+    onChange(parsed);
+  };
+
+  if (rows) {
+    return (
+      <textarea
+        rows={rows}
+        value={localText}
+        onChange={handleChange}
+        placeholder={placeholder}
+        className={className}
+      />
+    );
+  }
+
+  return (
+    <input
+      type="text"
+      value={localText}
+      onChange={handleChange}
+      placeholder={placeholder}
+      className={className}
+    />
+  );
+};
+
 interface ResumeBuilderProps {
   id: string;
   initialTitle: string;
@@ -1031,10 +1099,15 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                           </div>
                           <div className="space-y-1 md:col-span-2">
                             <label className="text-xs font-bold text-muted-foreground uppercase">Technologies Used (Comma-separated)</label>
-                            <input
-                              type="text"
-                              value={(proj.technologies || []).join(", ")}
-                              onChange={(e) => updateProject(idx, "technologies", e.target.value)}
+                            <CommaSeparatedInput
+                              value={proj.technologies || []}
+                              onChange={(newTechs) => {
+                                handleContentChange((prev) => {
+                                  const updated = [...prev.projects];
+                                  updated[idx] = { ...updated[idx], technologies: newTechs };
+                                  return { ...prev, projects: updated };
+                                });
+                              }}
                               placeholder="e.g. Next.js, Prisma, Tailwind"
                               className="w-full rounded border border-border bg-background px-3 py-1.5 text-sm text-foreground focus:outline-none"
                             />
@@ -1108,12 +1181,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                 <h3 className="font-bold text-sm text-muted-foreground uppercase tracking-wider">Technical Skills Inventory</h3>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-muted-foreground uppercase">Skills (Comma-separated)</label>
-                  <textarea
+                  <CommaSeparatedInput
                     rows={8}
-                    value={content.skills.join(", ")}
-                    onChange={(e) => handleContentChange((prev) => ({
+                    value={content.skills}
+                    onChange={(newSkills) => handleContentChange((prev) => ({
                       ...prev,
-                      skills: e.target.value.split(",").map((s) => s.trim()).filter(Boolean)
+                      skills: newSkills
                     }))}
                     placeholder="TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Git, Docker, RESTful APIs, Tailwind CSS"
                     className="w-full rounded border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none resize-y leading-relaxed"
