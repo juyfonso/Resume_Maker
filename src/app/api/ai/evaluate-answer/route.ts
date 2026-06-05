@@ -36,11 +36,11 @@ export async function POST(request: Request) {
     const client = getAiClient();
 
     const response = await client.models.generateContent({
-      model: "gemini-1.5-flash",
+      model: "gemini-2.5-flash",
       contents: prompt,
       config: {
         responseMimeType: "application/json",
-        responseSchema: EvaluationSchema,
+        responseSchema: EvaluationSchema.toJSONSchema(),
         temperature: 0.3,
       },
     });

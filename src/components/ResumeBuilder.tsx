@@ -1323,11 +1323,6 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                           <div className="flex items-baseline justify-between text-xs font-bold text-slate-950">
                             <div>
                               <span>{proj.name}</span>
-                              {proj.technologies && proj.technologies.length > 0 && (
-                                <span className="text-[10px] font-mono font-normal text-slate-500 ml-2">
-                                  ({proj.technologies.join(", ")})
-                                </span>
-                              )}
                             </div>
                             {proj.url && <span className="text-[10px] font-mono font-normal text-slate-400 underline">{proj.url}</span>}
                           </div>
@@ -1338,6 +1333,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                                 {highlight}
                               </li>
                             ))}
+                            {proj.technologies && proj.technologies.length > 0 && (
+                              <li className="leading-normal text-justify">
+                                <span className="font-bold">Technologies Used: </span>
+                                {proj.technologies.join(", ")}
+                              </li>
+                            )}
                           </ul>
                         </div>
                       ))}

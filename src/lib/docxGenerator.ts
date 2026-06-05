@@ -218,7 +218,7 @@ export async function generateDocx(content: ResumeContent): Promise<Buffer> {
     children.push(createSectionHeader("Projects"));
 
     content.projects.forEach((proj, index) => {
-      const projTitle = proj.name + (proj.technologies && proj.technologies.length > 0 ? ` (${proj.technologies.join(", ")})` : "");
+      const projTitle = proj.name;
       children.push(
         new Paragraph({
           tabStops: [
@@ -259,6 +259,19 @@ export async function generateDocx(content: ResumeContent): Promise<Buffer> {
             );
           }
         });
+      }
+
+      if (proj.technologies && proj.technologies.length > 0) {
+        children.push(
+          new Paragraph({
+            bullet: { level: 0 },
+            spacing: { after: 40 },
+            children: [
+              createTextRun("Technologies Used: ", { bold: true, size: 21 }),
+              createTextRun(proj.technologies.join(", "), { size: 21 }),
+            ],
+          })
+        );
       }
     });
   }

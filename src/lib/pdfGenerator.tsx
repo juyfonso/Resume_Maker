@@ -212,21 +212,25 @@ export const ResumePDFDocument: React.FC<ResumePDFProps> = ({ content }) => {
             {content.projects.map((proj) => (
               <View key={proj.id} style={{ marginBottom: 4 }}>
                 <View style={styles.entryHeaderRow}>
-                  <Text style={styles.entryTitle}>
-                    {proj.name}
-                    {proj.technologies && proj.technologies.length > 0 
-                      ? ` (${proj.technologies.join(", ")})` 
-                      : ""}
-                  </Text>
+                  <Text style={styles.entryTitle}>{proj.name}</Text>
                   <Text style={styles.entryDate}>{proj.url ? proj.url.replace(/^https?:\/\//, "") : ""}</Text>
                 </View>
-                <Text style={styles.summaryText}>{proj.description}</Text>
+                {proj.description && <Text style={styles.summaryText}>{proj.description}</Text>}
                 {proj.highlights && proj.highlights.map((highlight, idx) => (
                   <View key={idx} style={styles.bulletPointContainer}>
                     <Text style={styles.bulletSign}>•</Text>
                     <Text style={styles.bulletText}>{highlight}</Text>
                   </View>
                 ))}
+                {proj.technologies && proj.technologies.length > 0 && (
+                  <View style={styles.bulletPointContainer}>
+                    <Text style={styles.bulletSign}>•</Text>
+                    <Text style={styles.bulletText}>
+                      <Text style={{ fontWeight: "bold" }}>Technologies Used: </Text>
+                      {proj.technologies.join(", ")}
+                    </Text>
+                  </View>
+                )}
               </View>
             ))}
           </View>

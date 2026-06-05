@@ -57,11 +57,11 @@ export async function analyzeAtsMatch(resume: ResumeContent, jobDescription: str
   `;
 
   const response = await client.models.generateContent({
-    model: "gemini-1.5-flash",
+    model: "gemini-2.5-flash",
     contents: prompt,
     config: {
       responseMimeType: "application/json",
-      responseSchema: AtsReportSchema,
+      responseSchema: AtsReportSchema.toJSONSchema(),
       temperature: 0.2,
     },
   });
@@ -103,11 +103,11 @@ export async function improveBulletPoint(bulletText: string, context?: string): 
   `;
 
   const response = await client.models.generateContent({
-    model: "gemini-1.5-flash",
+    model: "gemini-2.5-flash",
     contents: prompt,
     config: {
       responseMimeType: "application/json",
-      responseSchema: BulletImprovementSchema,
+      responseSchema: BulletImprovementSchema.toJSONSchema(),
       temperature: 0.3,
     },
   });
@@ -151,11 +151,11 @@ export async function generateCoverLetter(resume: ResumeContent, jobDescription:
   `;
 
   const response = await client.models.generateContent({
-    model: "gemini-1.5-flash",
+    model: "gemini-2.5-flash",
     contents: prompt,
     config: {
       responseMimeType: "application/json",
-      responseSchema: CoverLetterSchema,
+      responseSchema: CoverLetterSchema.toJSONSchema(),
       temperature: 0.5,
     },
   });
@@ -203,11 +203,11 @@ export async function generateInterviewPrep(resume: ResumeContent, jobDescriptio
   `;
 
   const response = await client.models.generateContent({
-    model: "gemini-1.5-flash",
+    model: "gemini-2.5-flash",
     contents: prompt,
     config: {
       responseMimeType: "application/json",
-      responseSchema: InterviewPrepSchema,
+      responseSchema: InterviewPrepSchema.toJSONSchema(),
       temperature: 0.5,
     },
   });
@@ -249,11 +249,11 @@ export async function generateOutreach(
   `;
 
   const response = await client.models.generateContent({
-    model: "gemini-1.5-flash",
+    model: "gemini-2.5-flash",
     contents: prompt,
     config: {
       responseMimeType: "application/json",
-      responseSchema: OutreachSchema,
+      responseSchema: OutreachSchema.toJSONSchema(),
       temperature: 0.6,
     },
   });
