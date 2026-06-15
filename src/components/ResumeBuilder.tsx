@@ -607,8 +607,8 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
           <div className="flex border-b border-border bg-muted/30 overflow-x-auto scrollbar-none shrink-0">
             {[
               { id: "personal", label: "Contact" },
-              { id: "summary", label: "Summary" },
-              { id: "experience", label: "Work" },
+              { id: "summary", label: "Objective" },
+              { id: "experience", label: "Working" },
               { id: "education", label: "Education" },
               { id: "projects", label: "Projects" },
               { id: "skills", label: "Skills" },
@@ -636,6 +636,54 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
               <div className="space-y-4">
                 <h3 className="font-bold text-sm text-muted-foreground uppercase tracking-wider">Contact & Personal Details</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1 md:col-span-2">
+                    <label className="text-xs font-bold text-muted-foreground uppercase">Profile Picture</label>
+                    <div className="flex items-center gap-4 mt-1">
+                      {content.personalInfo.profileImage ? (
+                        <div className="relative w-16 h-16 rounded-full overflow-hidden border border-border group">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={content.personalInfo.profileImage}
+                            alt="Profile"
+                            className="w-full h-full object-cover"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleContentChange((prev) => ({
+                              ...prev,
+                              personalInfo: { ...prev.personalInfo, profileImage: undefined }
+                            }))}
+                            className="absolute inset-0 bg-black/50 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer animate-in fade-in"
+                            title="Remove Photo"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center border border-dashed border-border text-muted-foreground">
+                          <Plus className="h-6 w-6" />
+                        </div>
+                      )}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            const reader = new FileReader();
+                            reader.onloadend = () => {
+                              handleContentChange((prev) => ({
+                                ...prev,
+                                personalInfo: { ...prev.personalInfo, profileImage: reader.result as string }
+                              }));
+                            };
+                            reader.readAsDataURL(file);
+                          }
+                        }}
+                        className="text-xs text-muted-foreground file:mr-4 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:opacity-90 file:cursor-pointer"
+                      />
+                    </div>
+                  </div>
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-muted-foreground uppercase">Full Name</label>
                     <input
@@ -735,15 +783,15 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
             {activeFormTab === "summary" && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-sm text-muted-foreground uppercase tracking-wider">Professional Profile Summary</h3>
+                  <h3 className="font-bold text-sm text-muted-foreground uppercase tracking-wider">Career Objective</h3>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-muted-foreground uppercase">Summary Text</label>
+                  <label className="text-xs font-bold text-muted-foreground uppercase">Objective Text</label>
                   <textarea
                     rows={6}
                     value={content.summary || ""}
                     onChange={(e) => handleContentChange((prev) => ({ ...prev, summary: e.target.value }))}
-                    placeholder="Recruiters scan summaries in 6 seconds. Keep it under 4 sentences outlining key achievements, specialized roles, and unique skills."
+                    placeholder="Write a clear career objective outlining your key skills, experiences, and what you aim to achieve in your next role."
                     className="w-full rounded border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none resize-y leading-relaxed"
                   />
                 </div>
@@ -754,7 +802,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
             {activeFormTab === "experience" && (
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-sm text-muted-foreground uppercase tracking-wider">Professional Work Experience</h3>
+                  <h3 className="font-bold text-sm text-muted-foreground uppercase tracking-wider">Professional Working Experience</h3>
                   <button
                     onClick={addExperience}
                     className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:opacity-80"
@@ -765,7 +813,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                 </div>
 
                 {content.workExperience.length === 0 ? (
-                  <p className="text-sm text-muted-foreground text-center py-6">No work experience entries yet. Click 'Add Work' above.</p>
+                  <p className="text-sm text-muted-foreground text-center py-6">No working experience entries yet. Click &apos;Add Work&apos; above.</p>
                 ) : (
                   <div className="space-y-8">
                     {content.workExperience.map((exp, idx) => (
@@ -917,7 +965,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                 </div>
 
                 {content.education.length === 0 ? (
-                  <p className="text-sm text-muted-foreground text-center py-6">No education entries yet. Click 'Add Education'.</p>
+                  <p className="text-sm text-muted-foreground text-center py-6">No education entries yet. Click &apos;Add Education&apos;.</p>
                 ) : (
                   <div className="space-y-6">
                     {content.education.map((edu, idx) => (
@@ -1045,7 +1093,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                 </div>
 
                 {content.projects.length === 0 ? (
-                  <p className="text-sm text-muted-foreground text-center py-6">No project entries yet. Click 'Add Project'.</p>
+                  <p className="text-sm text-muted-foreground text-center py-6">No project entries yet. Click &apos;Add Project&apos;.</p>
                 ) : (
                   <div className="space-y-8">
                     {content.projects.map((proj, idx) => (
@@ -1213,7 +1261,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                 </div>
 
                 {(!content.certifications || content.certifications.length === 0) ? (
-                  <p className="text-sm text-muted-foreground text-center py-6">No certifications yet. Click 'Add Cert'.</p>
+                  <p className="text-sm text-muted-foreground text-center py-6">No certifications yet. Click &apos;Add Cert&apos;.</p>
                 ) : (
                   <div className="space-y-4">
                     {content.certifications.map((cert, idx) => (
@@ -1301,49 +1349,105 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
               <div className="mx-auto w-full max-w-[800px] border border-border bg-white text-slate-900 p-8 shadow-sm rounded min-h-[1050px] font-sans antialiased text-sm leading-relaxed select-text">
                 
                 {/* Personal Info Header */}
-                <div className="text-center border-b border-slate-200 pb-4 mb-4">
-                  <h1 className="text-2xl font-bold tracking-tight text-slate-900 uppercase">
-                    {content.personalInfo.fullName || "Your Name"}
-                  </h1>
-                  <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-600 mt-1.5 font-medium">
-                    {content.personalInfo.email && <span>{content.personalInfo.email}</span>}
-                    {content.personalInfo.phone && (
-                      <>
-                        <span className="text-slate-300">•</span>
-                        <span>{content.personalInfo.phone}</span>
-                      </>
-                    )}
-                    {content.personalInfo.location && (
-                      <>
-                        <span className="text-slate-300">•</span>
-                        <span>{content.personalInfo.location}</span>
-                      </>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-1 font-mono">
-                    {content.personalInfo.website && (
-                      <span className="underline hover:text-slate-900">{content.personalInfo.website}</span>
-                    )}
-                    {content.personalInfo.linkedin && (
-                      <>
-                        <span className="text-slate-300">•</span>
-                        <span className="underline hover:text-slate-900">{content.personalInfo.linkedin}</span>
-                      </>
-                    )}
-                    {content.personalInfo.github && (
-                      <>
-                        <span className="text-slate-300">•</span>
-                        <span className="underline hover:text-slate-900">{content.personalInfo.github}</span>
-                      </>
-                    )}
-                  </div>
-                </div>
+                {content.personalInfo.profileImage ? (
+                  <div className="flex gap-6 items-start border-b border-slate-200 pb-4 mb-4 text-left">
+                    <div className="shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={content.personalInfo.profileImage}
+                        alt={content.personalInfo.fullName || "Profile"}
+                        className="w-24 h-28 object-cover rounded border border-slate-200 shadow-sm"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h1 className="text-xl font-bold tracking-tight text-slate-900 uppercase">
+                        {content.personalInfo.fullName || "Your Name"}
+                      </h1>
+                      {content.personalInfo.location && (
+                        <p className="text-xs text-slate-700 mt-1">
+                          {content.personalInfo.location}
+                        </p>
+                      )}
+                      
+                      {/* Contact Info Row */}
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-600 mt-1.5 font-medium">
+                        {content.personalInfo.email && <span>{content.personalInfo.email}</span>}
+                        {content.personalInfo.phone && (
+                          <>
+                            <span className="text-slate-300">•</span>
+                            <span>{content.personalInfo.phone}</span>
+                          </>
+                        )}
+                      </div>
 
-                {/* Profile Summary */}
+                      {/* Links List with horizontal line divider above it */}
+                      <div className="mt-2.5 pt-2 border-t border-slate-200 flex flex-col gap-1 text-[11px] text-slate-600 font-mono">
+                        {content.personalInfo.linkedin && (
+                          <div>
+                            <span className="font-semibold font-sans text-slate-800 text-[10px]">Linkedin : </span>
+                            <a href={content.personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-900">{content.personalInfo.linkedin}</a>
+                          </div>
+                        )}
+                        {content.personalInfo.github && (
+                          <div>
+                            <span className="font-semibold font-sans text-slate-800 text-[10px]">Github: </span>
+                            <a href={content.personalInfo.github} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-900">{content.personalInfo.github}</a>
+                          </div>
+                        )}
+                        {content.personalInfo.website && (
+                          <div>
+                            <span className="font-semibold font-sans text-slate-800 text-[10px]">Portfolio: </span>
+                            <a href={content.personalInfo.website} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-900">{content.personalInfo.website}</a>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="text-center border-b border-slate-200 pb-4 mb-4">
+                    <h1 className="text-2xl font-bold tracking-tight text-slate-900 uppercase">
+                      {content.personalInfo.fullName || "Your Name"}
+                    </h1>
+                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-600 mt-1.5 font-medium">
+                      {content.personalInfo.email && <span>{content.personalInfo.email}</span>}
+                      {content.personalInfo.phone && (
+                        <>
+                          <span className="text-slate-300">•</span>
+                          <span>{content.personalInfo.phone}</span>
+                        </>
+                      )}
+                      {content.personalInfo.location && (
+                        <>
+                          <span className="text-slate-300">•</span>
+                          <span>{content.personalInfo.location}</span>
+                        </>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-1 font-mono">
+                      {content.personalInfo.website && (
+                        <span className="underline hover:text-slate-900">{content.personalInfo.website}</span>
+                      )}
+                      {content.personalInfo.linkedin && (
+                        <>
+                          <span className="text-slate-300">•</span>
+                          <span className="underline hover:text-slate-900">{content.personalInfo.linkedin}</span>
+                        </>
+                      )}
+                      {content.personalInfo.github && (
+                        <>
+                          <span className="text-slate-300">•</span>
+                          <span className="underline hover:text-slate-900">{content.personalInfo.github}</span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Career Objective */}
                 {content.summary && (
                   <div className="mb-5">
                     <h2 className="text-xs font-bold tracking-wider text-slate-950 uppercase border-b border-slate-900 pb-0.5 mb-1.5">
-                      Professional Summary
+                      Career Objective
                     </h2>
                     <p className="text-xs text-slate-700 leading-normal text-justify">
                       {content.summary}
@@ -1351,11 +1455,11 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                   </div>
                 )}
 
-                {/* Work Experience */}
+                {/* Working Experience */}
                 {content.workExperience.length > 0 && (
                   <div className="mb-5">
                     <h2 className="text-xs font-bold tracking-wider text-slate-950 uppercase border-b border-slate-900 pb-0.5 mb-2.5">
-                      Work Experience
+                      Working Experience
                     </h2>
                     <div className="space-y-4">
                       {content.workExperience.map((exp) => (
@@ -1630,11 +1734,11 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                             <div key={`sug-${sIdx}`} className="rounded-lg border border-border bg-card p-4 space-y-2.5">
                               <div className="text-[11px] font-mono text-muted-foreground line-clamp-2">
                                 <span className="font-bold">Original: </span>
-                                "{sug.originalText}"
+                                &quot;{sug.originalText}&quot;
                               </div>
                               <div className="text-xs font-semibold text-foreground bg-primary/5 border border-primary/10 rounded p-2 text-justify leading-relaxed">
                                 <span className="font-bold text-primary">Suggested: </span>
-                                "{sug.suggestedText}"
+                                &quot;{sug.suggestedText}&quot;
                               </div>
                               <p className="text-[10px] text-muted-foreground leading-normal">{sug.reason}</p>
                               
@@ -1686,7 +1790,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
               <div className="space-y-1">
                 <label className="text-[10px] font-bold text-muted-foreground uppercase">Original Bullet Text</label>
                 <div className="p-2.5 rounded border border-border bg-muted/20 text-xs italic text-muted-foreground leading-normal">
-                  "{polishOriginalText || "[Empty]"}"
+                  &quot;{polishOriginalText || "[Empty]"}&quot;
                 </div>
               </div>
 
@@ -1729,7 +1833,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                   <div className="space-y-1">
                     <label className="text-[10px] font-bold text-primary uppercase">Optimized Result</label>
                     <div className="p-3 rounded border border-primary/10 bg-primary/5 text-xs text-foreground font-semibold leading-relaxed text-justify">
-                      "{polishResult.improvedText}"
+                      &quot;{polishResult.improvedText}&quot;
                     </div>
                   </div>
 

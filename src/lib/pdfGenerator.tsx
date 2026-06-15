@@ -1,5 +1,5 @@
 import React from "react";
-import { Document, Page, Text, View, StyleSheet, pdf } from "@react-pdf/renderer";
+import { Document, Page, Text, View, StyleSheet, pdf, Image } from "@react-pdf/renderer";
 import { ResumeContent } from "../types/resume";
 
 // Create styles matching the professional single-column look
@@ -112,6 +112,45 @@ const styles = StyleSheet.create({
   certDate: {
     fontSize: 9.5,
   },
+  headerContainerLeft: {
+    flexDirection: "row",
+    gap: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: "#E2E8F0",
+    paddingBottom: 12,
+    marginBottom: 12,
+    alignItems: "flex-start",
+  },
+  profileImage: {
+    width: 72,
+    height: 84,
+    borderRadius: 4,
+    objectFit: "cover",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+  },
+  headerTextContainer: {
+    flex: 1,
+  },
+  headerNameLeft: {
+    fontSize: 15,
+    fontWeight: "bold",
+    textTransform: "uppercase",
+    marginBottom: 4,
+  },
+  headerContactLeft: {
+    fontSize: 9,
+    marginBottom: 2,
+    color: "#333333",
+  },
+  headerLinksLeft: {
+    fontSize: 8.5,
+    marginTop: 4,
+    paddingTop: 4,
+    borderTopWidth: 0.5,
+    borderTopColor: "#E2E8F0",
+    color: "#444444",
+  },
 });
 
 interface ResumePDFProps {
@@ -133,31 +172,69 @@ export const ResumePDFDocument: React.FC<ResumePDFProps> = ({ content }) => {
     <Document title={`${content.personalInfo.fullName} Resume`}>
       <Page size="LETTER" style={styles.page}>
         {/* HEADER */}
-        <Text style={styles.headerName}>{content.personalInfo.fullName}</Text>
-        
-        {contactDetails.length > 0 && (
-          <Text style={styles.headerContact}>{contactDetails.join("  |  ")}</Text>
-        )}
-        
-        {links.length > 0 && (
-          <Text style={styles.headerLinks}>{links.join("  |  ")}</Text>
+        {content.personalInfo.profileImage ? (
+          <View style={styles.headerContainerLeft}>
+            {/* eslint-disable-next-line jsx-a11y/alt-text */}
+            <Image src={content.personalInfo.profileImage} style={styles.profileImage} />
+            <View style={styles.headerTextContainer}>
+              <Text style={styles.headerNameLeft}>{content.personalInfo.fullName}</Text>
+              
+              {content.personalInfo.location && (
+                <Text style={styles.headerContactLeft}>{content.personalInfo.location}</Text>
+              )}
+              
+              <Text style={styles.headerContactLeft}>
+                {[content.personalInfo.email, content.personalInfo.phone].filter(Boolean).join("  |  ")}
+              </Text>
+
+              {links.length > 0 && (
+                <View style={styles.headerLinksLeft}>
+                  {content.personalInfo.linkedin && (
+                    <Text style={{ marginBottom: 1 }}>
+                      Linkedin: {content.personalInfo.linkedin}
+                    </Text>
+                  )}
+                  {content.personalInfo.github && (
+                    <Text style={{ marginBottom: 1 }}>
+                      Github: {content.personalInfo.github}
+                    </Text>
+                  )}
+                  {content.personalInfo.website && (
+                    <Text>
+                      Portfolio: {content.personalInfo.website}
+                    </Text>
+                  )}
+                </View>
+              )}
+            </View>
+          </View>
+        ) : (
+          <View style={{ marginBottom: 10 }}>
+            <Text style={styles.headerName}>{content.personalInfo.fullName}</Text>
+            {contactDetails.length > 0 && (
+              <Text style={styles.headerContact}>{contactDetails.join("  |  ")}</Text>
+            )}
+            {links.length > 0 && (
+              <Text style={styles.headerLinks}>{links.join("  |  ")}</Text>
+            )}
+          </View>
         )}
 
-        {/* SUMMARY */}
+        {/* Career Objective */}
         {content.summary && content.summary.trim() && (
           <View>
             <View style={styles.sectionTitleContainer}>
-              <Text style={styles.sectionTitle}>Professional Summary</Text>
+              <Text style={styles.sectionTitle}>Career Objective</Text>
             </View>
             <Text style={styles.summaryText}>{content.summary}</Text>
           </View>
         )}
 
-        {/* WORK EXPERIENCE */}
+        {/* WORKING EXPERIENCE */}
         {content.workExperience && content.workExperience.length > 0 && (
           <View>
             <View style={styles.sectionTitleContainer}>
-              <Text style={styles.sectionTitle}>Work Experience</Text>
+              <Text style={styles.sectionTitle}>Working Experience</Text>
             </View>
             {content.workExperience.map((job) => (
               <View key={job.id} style={{ marginBottom: 4 }}>
