@@ -230,6 +230,29 @@ export const ResumePDFDocument: React.FC<ResumePDFProps> = ({ content }) => {
           </View>
         )}
 
+        {/* EDUCATION */}
+        {content.education && content.education.length > 0 && (
+          <View>
+            <View style={styles.sectionTitleContainer}>
+              <Text style={styles.sectionTitle}>Education</Text>
+            </View>
+            {content.education.map((edu) => (
+              <View key={edu.id} style={{ marginBottom: 4 }}>
+                <View style={styles.entryHeaderRow}>
+                  <Text style={styles.entryTitle}>{edu.institution}</Text>
+                  <Text style={styles.entryDate}>{edu.startDate} - {edu.endDate}</Text>
+                </View>
+                <View style={styles.entrySubHeaderRow}>
+                  <Text style={styles.entrySubtitle}>
+                    {edu.degree} in {edu.fieldOfStudy}{edu.gpa ? `, GPA: ${edu.gpa}` : ""}
+                  </Text>
+                  <Text style={styles.entryLocation}>{edu.location || ""}</Text>
+                </View>
+              </View>
+            ))}
+          </View>
+        )}
+
         {/* WORKING EXPERIENCE */}
         {content.workExperience && content.workExperience.length > 0 && (
           <View>
@@ -252,29 +275,6 @@ export const ResumePDFDocument: React.FC<ResumePDFProps> = ({ content }) => {
                     <Text style={styles.bulletText}>{bullet}</Text>
                   </View>
                 ))}
-              </View>
-            ))}
-          </View>
-        )}
-
-        {/* EDUCATION */}
-        {content.education && content.education.length > 0 && (
-          <View>
-            <View style={styles.sectionTitleContainer}>
-              <Text style={styles.sectionTitle}>Education</Text>
-            </View>
-            {content.education.map((edu) => (
-              <View key={edu.id} style={{ marginBottom: 4 }}>
-                <View style={styles.entryHeaderRow}>
-                  <Text style={styles.entryTitle}>{edu.institution}</Text>
-                  <Text style={styles.entryDate}>{edu.startDate} - {edu.endDate}</Text>
-                </View>
-                <View style={styles.entrySubHeaderRow}>
-                  <Text style={styles.entrySubtitle}>
-                    {edu.degree} in {edu.fieldOfStudy}{edu.gpa ? `, GPA: ${edu.gpa}` : ""}
-                  </Text>
-                  <Text style={styles.entryLocation}>{edu.location || ""}</Text>
-                </View>
               </View>
             ))}
           </View>

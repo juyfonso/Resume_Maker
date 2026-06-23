@@ -257,7 +257,49 @@ export async function generateDocx(content: ResumeContent): Promise<Buffer> {
     );
   }
 
-  // 3. WORKING EXPERIENCE
+  // 3. EDUCATION
+  if (content.education && content.education.length > 0) {
+    children.push(createSectionHeader("Education"));
+
+    content.education.forEach((edu, index) => {
+      children.push(
+        new Paragraph({
+          tabStops: [
+            {
+              type: TabStopType.RIGHT,
+              position: RIGHT_MARGIN_TWIPS,
+            },
+          ],
+          spacing: { before: index > 0 ? 140 : 60, after: 40 },
+          keepNext: true,
+          children: [
+            createTextRun(edu.institution, { bold: true, size: 22 }),
+            createTextRun(`\t${edu.startDate} - ${edu.endDate}`, { bold: true, size: 21 }),
+          ],
+        })
+      );
+
+      const eduSecondLine = `${edu.degree} in ${edu.fieldOfStudy}${edu.gpa ? `, GPA: ${edu.gpa}` : ""}`;
+      children.push(
+        new Paragraph({
+          tabStops: [
+            {
+              type: TabStopType.RIGHT,
+              position: RIGHT_MARGIN_TWIPS,
+            },
+          ],
+          spacing: { after: 60 },
+          keepNext: true,
+          children: [
+            createTextRun(eduSecondLine, { italic: true, size: 21 }),
+            createTextRun(edu.location ? `\t${edu.location}` : "", { italic: true, size: 20 }),
+          ],
+        })
+      );
+    });
+  }
+
+  // 4. WORKING EXPERIENCE
   if (content.workExperience && content.workExperience.length > 0) {
     children.push(createSectionHeader("Working Experience"));
     
@@ -309,48 +351,6 @@ export async function generateDocx(content: ResumeContent): Promise<Buffer> {
           );
         }
       });
-    });
-  }
-
-  // 4. EDUCATION
-  if (content.education && content.education.length > 0) {
-    children.push(createSectionHeader("Education"));
-
-    content.education.forEach((edu, index) => {
-      children.push(
-        new Paragraph({
-          tabStops: [
-            {
-              type: TabStopType.RIGHT,
-              position: RIGHT_MARGIN_TWIPS,
-            },
-          ],
-          spacing: { before: index > 0 ? 140 : 60, after: 40 },
-          keepNext: true,
-          children: [
-            createTextRun(edu.institution, { bold: true, size: 22 }),
-            createTextRun(`\t${edu.startDate} - ${edu.endDate}`, { bold: true, size: 21 }),
-          ],
-        })
-      );
-
-      const eduSecondLine = `${edu.degree} in ${edu.fieldOfStudy}${edu.gpa ? `, GPA: ${edu.gpa}` : ""}`;
-      children.push(
-        new Paragraph({
-          tabStops: [
-            {
-              type: TabStopType.RIGHT,
-              position: RIGHT_MARGIN_TWIPS,
-            },
-          ],
-          spacing: { after: 60 },
-          keepNext: true,
-          children: [
-            createTextRun(eduSecondLine, { italic: true, size: 21 }),
-            createTextRun(edu.location ? `\t${edu.location}` : "", { italic: true, size: 20 }),
-          ],
-        })
-      );
     });
   }
 

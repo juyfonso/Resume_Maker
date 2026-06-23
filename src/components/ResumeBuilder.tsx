@@ -1455,6 +1455,30 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                   </div>
                 )}
 
+                {/* Education */}
+                {content.education.length > 0 && (
+                  <div className="mb-5">
+                    <h2 className="text-xs font-bold tracking-wider text-slate-950 uppercase border-b border-slate-900 pb-0.5 mb-2.5">
+                      Education
+                    </h2>
+                    <div className="space-y-2">
+                      {content.education.map((edu) => (
+                        <div key={edu.id} className="flex items-baseline justify-between text-xs text-slate-700">
+                          <div>
+                            <span className="font-bold text-slate-950">{edu.degree} in {edu.fieldOfStudy}</span>
+                            <span className="text-slate-500"> — {edu.institution}</span>
+                            {edu.gpa && <span className="text-[10px] font-semibold text-slate-500 ml-1.5">(GPA: {edu.gpa})</span>}
+                          </div>
+                          <div className="text-slate-600 font-semibold text-right">
+                            <span>{edu.startDate} – {edu.endDate}</span>
+                            {edu.location && <span className="font-normal block text-[10px] text-slate-500">{edu.location}</span>}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* Working Experience */}
                 {content.workExperience.length > 0 && (
                   <div className="mb-5">
@@ -1533,30 +1557,6 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
                       <span className="font-bold text-slate-900">Keywords: </span>
                       {content.skills.join(", ")}
                     </p>
-                  </div>
-                )}
-
-                {/* Education */}
-                {content.education.length > 0 && (
-                  <div className="mb-5">
-                    <h2 className="text-xs font-bold tracking-wider text-slate-950 uppercase border-b border-slate-900 pb-0.5 mb-2.5">
-                      Education
-                    </h2>
-                    <div className="space-y-2">
-                      {content.education.map((edu) => (
-                        <div key={edu.id} className="flex items-baseline justify-between text-xs text-slate-700">
-                          <div>
-                            <span className="font-bold text-slate-950">{edu.degree} in {edu.fieldOfStudy}</span>
-                            <span className="text-slate-500"> — {edu.institution}</span>
-                            {edu.gpa && <span className="text-[10px] font-semibold text-slate-500 ml-1.5">(GPA: {edu.gpa})</span>}
-                          </div>
-                          <div className="text-slate-600 font-semibold text-right">
-                            <span>{edu.startDate} – {edu.endDate}</span>
-                            {edu.location && <span className="font-normal block text-[10px] text-slate-500">{edu.location}</span>}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
                   </div>
                 )}
 

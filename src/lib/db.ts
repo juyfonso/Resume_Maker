@@ -12,7 +12,7 @@ export const prisma = (() => {
   // Database URL defaults to local SQLite file
   const databaseUrl = process.env.DATABASE_URL || "file:./dev.db";
   const relativePath = databaseUrl.replace("file:", "");
-  const resolvedPath = path.resolve(process.cwd(), relativePath);
+  const resolvedPath = path.resolve(/*turbopackIgnore: true*/ process.cwd(), relativePath);
 
   const adapter = new PrismaBetterSqlite3({ url: resolvedPath });
   const client = new PrismaClient({ adapter });
